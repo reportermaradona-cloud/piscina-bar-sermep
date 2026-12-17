@@ -51,28 +51,69 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <section class="cart"><h2 class="section-title" style="margin:0 0 8px">🛒 Seu pedido</h2><div id="cartlines"><p class="note">Adicione produtos para montar seu pedido.</p></div><div class="total"><span>Total</span><span id="total">R$ 0,00</span></div><button class="send" id="send">Continuar e enviar pedido pelo WhatsApp</button><button class="neworder" id="neworder" type="button">＋ Fazer outro pedido / limpar carrinho</button><p class="note">O cardápio continuará aberto. No WhatsApp, confira e toque em Enviar para confirmar o pedido.</p></section>
 </main><footer>Piscina Bar • SERMEP</footer>
 <script>
-const WHATSAPP="5547999534746";
-const groups=[
-["Cervejas",[["Heineken",17],["Original",15]]],
-["Sem álcool",[["Água",3],["Refrigerante 2L",15],["Refri Lata",7],["Guaraná",15],["Coca-Cola Normal",7],["Coca-Cola Zero",7],["Gatorade",10],["Sucos",10]]],
-["Whiskies",[["Chivas 12 anos (dose)",20],["Ballantine's (dose)",20],["Jack Daniel's (dose)",20],["Johnnie Walker (dose)",15],["Outros whiskies (consultar)",null]]],
-["Destilados e drinks",[["Vodka (dose)",20],["Fernet",20],["Espumante",70],["Caipirinha de limão",15],["Caipirinha de morango",20],["Cachaça",15],["Freixenet Cordon Negro",120],["Campari",15],["Gin",20],["Stagneguer",20]]],
-["Comidas e porções",[["Pastel",10],["Pastel de queijo (10 mini)",20],["Pastel de carne (10 mini)",20],["Pastel de camarão (6 un.)",40],["Salgadinho",20],["Batata frita",35],["Polenta frita",30],["Hambúrguer com queijo e batata frita",40],["Camarão frito",75],["Tilápia frita",59],["Espetinho",15],["Empanada Argentina",20],["Bombom de costela",25],["Alcatra",59]]],
-["Porções especiais",[["Picanha com molho à escolha",85],["Asado de tira com molho à escolha",70],["Maminha com molho à escolha",70]]]
+"use strict";
+const WHATSAPP = "5547999534746";
+const groups = [
+ {name:"Cervejas",items:[["Heineken",17],["Original",15]]},
+ {name:"Sem álcool",items:[["Água",3],["Refrigerante 2L",15],["Refri Lata",7],["Guaraná",15],["Coca-Cola Normal",7],["Coca-Cola Zero",7],["Gatorade",10],["Sucos",10]]},
+ {name:"Whiskies",items:[["Chivas 12 anos (dose)",20],["Ballantine's (dose)",20],["Jack Daniel's (dose)",20],["Johnnie Walker (dose)",15],["Outros whiskies (consultar)",null]]},
+ {name:"Destilados e drinks",items:[["Vodka (dose)",20],["Fernet",20],["Espumante",70],["Caipirinha de limão",15],["Caipirinha de morango",20],["Cachaça",15],["Freixenet Cordon Negro",120],["Campari",15],["Gin",20],["Stagneguer",20]]},
+ {name:"Comidas e porções",items:[["Pastel",10],["Pastel de queijo (10 mini)",20],["Pastel de carne (10 mini)",20],["Pastel de camarão (6 un.)",40],["Salgadinho",20],["Batata frita",35],["Polenta frita",30],["Hambúrguer com queijo e batata frita",40],["Camarão frito",75],["Tilápia frita",59],["Espetinho",15],["Empanada Argentina",20],["Bombom de costela",25],["Alcatra",59]]},
+ {name:"Porções especiais",items:[["Picanha com molho à escolha",85],["Asado de tira com molho à escolha",70],["Maminha com molho à escolha",70]]}
 ];
-const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
-const items=groups.flatMap(([category,products])=>products.map(([name,price])=>({id:category+"|"+name,category,name,price})));
-const cart={};let active="Todos";
-const cats=document.getElementById("cats"),catalog=document.getElementById("catalog");
-function renderCats(){cats.innerHTML=["Todos",...groups.map(g=>g[0])].map(c=>'<button class="chip '+(active===c?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join("");cats.querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderCats();renderCatalog()})}
-function renderCatalog(){const shown=active==="Todos"?groups:groups.filter(g=>g[0]===active);catalog.innerHTML=shown.map(([cat,products])=>'<section><h2 class="section-title">'+cat+'</h2><div class="products">'+products.map(([name,price])=>{const id=cat+"|"+name,n=cart[id]||0;return '<article class="product"><strong>'+name+'</strong><div class="price">'+(price===null?'Preço sob consulta':money(price))+'</div><div class="addrow"><span class="note">'+(price===null?'Consulte o bar':'')+'</span><div class="qty"><button data-id="'+id+'" data-d="-1" '+(!n?'disabled':'')+'>−</button><span>'+n+'</span><button data-id="'+id+'" data-d="1" '+(price===null?'disabled':'')+'>+</button></div></div></article>'}).join("")+'</div></section>').join("");catalog.querySelectorAll("button").forEach(b=>b.onclick=()=>{const id=b.dataset.id;cart[id]=Math.max(0,(cart[id]||0)+Number(b.dataset.d));if(!cart[id])delete cart[id];renderCatalog();renderCart()})}
-function renderCart(){const chosen=items.filter(x=>cart[x.id]);document.getElementById("cartlines").innerHTML=chosen.length?chosen.map(x=>'<div class="cartline"><span>'+cart[x.id]+' × '+x.name+'</span><b>'+money(x.price*cart[x.id])+'</b></div>').join(""):'<p class="note">Adicione produtos para montar seu pedido.</p>';document.getElementById("total").textContent=money(chosen.reduce((s,x)=>s+x.price*cart[x.id],0))}
-function tlv(id,value){const v=String(value);return id+String(v.length).padStart(2,"0")+v}
-function crc16(payload){let crc=0xFFFF;for(let i=0;i<payload.length;i++){crc^=payload.charCodeAt(i)<<8;for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF}return crc.toString(16).toUpperCase().padStart(4,"0")}
-function makePix(key,amount){const account=tlv("00","BR.GOV.BCB.PIX")+tlv("01",key);const merchant=tlv("26",account);const payload=tlv("00","01")+tlv("01","12")+merchant+tlv("52","0000")+tlv("53","986")+tlv("54",amount.toFixed(2))+tlv("58","BR")+tlv("59","VERA CALVINHO")+tlv("60","ITAPEMA")+tlv("62",tlv("05","***"))+"6304";return payload+crc16(payload)}
-document.getElementById("send").onclick=()=>{const nome=document.getElementById("nome").value.trim(),telefone=document.getElementById("telefone").value.trim(),local=document.getElementById("local").value,numero=document.getElementById("numero").value.trim(),chosen=items.filter(x=>cart[x.id]);if(!nome||!telefone||!local||!numero){alert("Preencha nome, telefone, local e número.");return}if(!chosen.length){alert("Adicione pelo menos um produto.");return}const total=chosen.reduce((sum,x)=>sum+x.price*cart[x.id],0);const msg=["*NOVO PEDIDO - PISCINA BAR SERMEP*","", "*Cliente:* "+nome,"*Telefone:* "+telefone,"*Local:* "+local+" "+numero,"","*Itens:*",...chosen.map(x=>cart[x.id]+" x "+x.name+" — "+money(x.price*cart[x.id])),"","*TOTAL: "+money(total)+"*"];window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg.join("\n")),"_blank")};
-document.getElementById("neworder").onclick=()=>{if(!Object.keys(cart).length){alert("O carrinho já está vazio.");return}if(!confirm("Limpar o carrinho para iniciar um novo pedido?"))return;Object.keys(cart).forEach(k=>delete cart[k]);renderCatalog();renderCart();window.scrollTo({top:0,behavior:"smooth"})};
-
+const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const cart = {};
+const cats = document.getElementById("cats");
+const catalog = document.getElementById("catalog");
+const cartlines = document.getElementById("cartlines");
+const totalEl = document.getElementById("total");
+let active = "Todos";
+function renderCart(){
+ const chosen = groups.flatMap(g=>g.items.map(([name,price])=>({name,price,id:g.name+"|"+name}))).filter(x=>(cart[x.id]||0)>0);
+ cartlines.innerHTML = "";
+ if(!chosen.length){const p=document.createElement("p");p.className="note";p.textContent="Adicione produtos para montar seu pedido.";cartlines.appendChild(p);}
+ chosen.forEach(x=>{const line=document.createElement("div");line.className="cartline";const left=document.createElement("span");left.textContent=cart[x.id]+" × "+x.name;const right=document.createElement("b");right.textContent=money(x.price*cart[x.id]);line.append(left,right);cartlines.appendChild(line);});
+ totalEl.textContent=money(chosen.reduce((sum,x)=>sum+x.price*cart[x.id],0));
+}
+function changeQty(id,delta){cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderCatalog();renderCart();}
+function renderCatalog(){
+ catalog.innerHTML="";
+ groups.filter(g=>active==="Todos"||g.name===active).forEach(g=>{
+  const section=document.createElement("section");const heading=document.createElement("h2");heading.className="section-title";heading.textContent=g.name;section.appendChild(heading);
+  const grid=document.createElement("div");grid.className="products";
+  g.items.forEach(([name,price])=>{
+   const id=g.name+"|"+name;const card=document.createElement("article");card.className="product";
+   const title=document.createElement("strong");title.textContent=name;
+   const priceEl=document.createElement("div");priceEl.className="price";priceEl.textContent=price===null?"Preço sob consulta":money(price);
+   const row=document.createElement("div");row.className="addrow";
+   const note=document.createElement("span");note.className="note";note.textContent=price===null?"Consulte o bar":"";
+   const qty=document.createElement("div");qty.className="qty";
+   const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.disabled=!(cart[id]>0);minus.onclick=()=>changeQty(id,-1);
+   const count=document.createElement("span");count.textContent=cart[id]||0;
+   const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.disabled=price===null;plus.onclick=()=>changeQty(id,1);
+   qty.append(minus,count,plus);row.append(note,qty);card.append(title,priceEl,row);grid.appendChild(card);
+  });
+  section.appendChild(grid);catalog.appendChild(section);
+ });
+}
+function renderCats(){
+ cats.innerHTML="";
+ ["Todos",...groups.map(g=>g.name)].forEach(name=>{const button=document.createElement("button");button.type="button";button.className="chip"+(active===name?" active":"");button.textContent=name;button.onclick=()=>{active=name;renderCats();renderCatalog();};cats.appendChild(button);});
+}
+document.getElementById("send").addEventListener("click",()=>{
+ const nome=document.getElementById("nome").value.trim(),telefone=document.getElementById("telefone").value.trim(),local=document.getElementById("local").value,numero=document.getElementById("numero").value.trim();
+ const chosen=groups.flatMap(g=>g.items.map(([name,price])=>({name,price,id:g.name+"|"+name}))).filter(x=>(cart[x.id]||0)>0);
+ if(!nome||!telefone||!local||!numero){alert("Preencha nome, telefone, local e número.");return;}
+ if(!chosen.length){alert("Adicione pelo menos um produto ao pedido.");return;}
+ const total=chosen.reduce((sum,x)=>sum+x.price*cart[x.id],0);
+ const msg=["*NOVO PEDIDO - PISCINA BAR SERMEP*","", "*Cliente:* "+nome,"*Telefone:* "+telefone,"*Local:* "+local+" "+numero,"","*Itens:*",...chosen.map(x=>cart[x.id]+" x "+x.name+" — "+money(x.price*cart[x.id])),"","*TOTAL: "+money(total)+"*"];
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg.join("\n")),"_blank");
+});
+document.getElementById("neworder").addEventListener("click",()=>{
+ if(!Object.keys(cart).length){alert("O carrinho já está vazio.");return;}
+ if(!confirm("Limpar o carrinho para iniciar um novo pedido?"))return;
+ Object.keys(cart).forEach(k=>delete cart[k]);renderCatalog();renderCart();window.scrollTo({top:0,behavior:"smooth"});
+});
 renderCats();renderCatalog();renderCart();
 </script>
 </body></html>
