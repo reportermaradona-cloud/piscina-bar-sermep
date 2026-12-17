@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#143d32"><title>Piscina Bar | SERMEP</title>
+<style>
+:root{--green:#143d32;--lime:#d6e7a5;--cream:#fffaf0;--ink:#20312b;--muted:#68766e;--line:#e8e5d9}
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(135deg,#102f28,#23624b);color:white;padding:30px 18px 24px;text-align:center}
+header .tag{display:inline-block;border:1px solid #ffffff66;border-radius:99px;padding:5px 12px;font-size:12px;letter-spacing:.12em}
+h1{margin:12px 0 4px;font-size:clamp(28px,6vw,42px);letter-spacing:.02em}header p{margin:0;color:#e2eddf}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 110px}
+.intro{background:white;border-radius:16px;padding:16px;margin:0 0 16px;box-shadow:0 4px 18px #193b2610}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:white;color:var(--ink)}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin:0 0 5px}
+.categories{display:flex;gap:8px;overflow:auto;padding:3px 0 13px}
+.chip{border:1px solid var(--line);background:white;border-radius:99px;padding:8px 13px;white-space:nowrap;font-weight:650;color:var(--green);cursor:pointer}
+.chip.active{background:var(--green);color:white;border-color:var(--green)}
+.section-title{font-size:20px;margin:20px 2px 10px;color:var(--green)}
+.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product{background:white;border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;flex-direction:column;gap:8px}
+.product strong{font-size:15px}.price{font-weight:800;color:#286246}
+.addrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.qty{display:flex;align-items:center;gap:10px}.qty button{border:0;background:#eaf0e6;color:var(--green);width:32px;height:32px;border-radius:9px;font-size:19px;font-weight:700;cursor:pointer}
+.qty span{min-width:14px;text-align:center;font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed}
+.cart{background:white;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:20px}
+.cartline{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #f0eee7;font-size:14px}
+.total{display:flex;justify-content:space-between;font-size:20px;font-weight:850;margin:14px 0;color:var(--green)}
+.send{width:100%;border:0;border-radius:12px;padding:15px;background:#1d794b;color:white;font-size:16px;font-weight:800;cursor:pointer}
+.note{font-size:12px;color:var(--muted);margin-top:9px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(min-width:700px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.fields{grid-template-columns:1fr 1fr}.products{grid-template-columns:1fr 1fr}.product{padding:11px}}
+</style>
+</head>
+<body>
+<header><span class="tag">SERMEP • LAZER E SABOR</span><h1>🏖️ PISCINA BAR</h1><p>Escolha seus produtos e peça pelo WhatsApp</p></header>
+<main class="wrap">
+<section class="intro"><b>Antes de pedir, informe seus dados:</b>
+<div class="fields" style="margin-top:12px">
+<div class="field"><label for="nome">SEU NOME *</label><input id="nome" placeholder="Nome completo" autocomplete="name"></div>
+<div class="field"><label for="telefone">SEU TELEFONE *</label><input id="telefone" placeholder="(47) 99999-9999" inputmode="tel"></div>
+<div class="field"><label for="local">LOCAL *</label><select id="local"><option value="">Selecione</option><option>Mesa</option><option>Quiosque</option></select></div>
+<div class="field"><label for="numero">Nº DA MESA / QUIOSQUE *</label><input id="numero" placeholder="Ex.: 05" inputmode="numeric"></div>
+</div></section>
+<nav class="categories" id="cats"></nav>
+<div id="catalog"></div>
+<section class="cart"><h2 class="section-title" style="margin:0 0 8px">🛒 Seu pedido</h2><div id="cartlines"><p class="note">Adicione produtos para montar seu pedido.</p></div><div class="total"><span>Total</span><span id="total">R$ 0,00</span></div><button class="send" id="send">Enviar pedido pelo WhatsApp</button><p class="note">Ao tocar no botão, o WhatsApp abrirá com o pedido preenchido. Confira e toque em Enviar para confirmar.</p></section>
+</main><footer>Piscina Bar • SERMEP</footer>
+<script>
+const WHATSAPP="5547999534746";
+const groups=[
+["Cervejas",[["Heineken",17],["Original",15]]],
+["Sem álcool",[["Água",3],["Refrigerante 2L",15],["Refri Lata",7],["Guaraná",15],["Coca-Cola Normal",7],["Coca-Cola Zero",7],["Gatorade",10],["Sucos",10]]],
+["Whiskies",[["Chivas 12 anos (dose)",20],["Ballantine's (dose)",20],["Jack Daniel's (dose)",20],["Johnnie Walker (dose)",15],["Outros whiskies (consultar)",null]]],
+["Destilados e drinks",[["Vodka (dose)",20],["Fernet",20],["Espumante",70],["Caipirinha de limão",15],["Caipirinha de morango",20],["Cachaça",15],["Freixenet Cordon Negro",120],["Campari",15],["Gin",20],["Stagneguer",20]]],
+["Comidas e porções",[["Pastel",10],["Pastel de queijo (10 mini)",20],["Pastel de carne (10 mini)",20],["Pastel de camarão (6 un.)",40],["Salgadinho",20],["Batata frita",35],["Polenta frita",30],["Hambúrguer com queijo e batata frita",40],["Camarão frito",75],["Tilápia frita",59],["Espetinho",15],["Empanada Argentina",20],["Bombom de costela",25],["Alcatra",59]]],
+["Porções especiais",[["Picanha com molho à escolha",85],["Asado de tira com molho à escolha",70],["Maminha com molho à escolha",70]]]
+];
+const money=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const items=groups.flatMap(([category,products])=>products.map(([name,price])=>({id:category+"|"+name,category,name,price})));
+const cart={};let active="Todos";
+const cats=document.getElementById("cats"),catalog=document.getElementById("catalog");
+function renderCats(){cats.innerHTML=["Todos",...groups.map(g=>g[0])].map(c=>'<button class="chip '+(active===c?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join("");cats.querySelectorAll("button").forEach(b=>b.onclick=()=>{active=b.dataset.cat;renderCats();renderCatalog()})}
+function renderCatalog(){const shown=active==="Todos"?groups:groups.filter(g=>g[0]===active);catalog.innerHTML=shown.map(([cat,products])=>'<section><h2 class="section-title">'+cat+'</h2><div class="products">'+products.map(([name,price])=>{const id=cat+"|"+name,n=cart[id]||0;return '<article class="product"><strong>'+name+'</strong><div class="price">'+(price===null?'Preço sob consulta':money(price))+'</div><div class="addrow"><span class="note">'+(price===null?'Consulte o bar':'')+'</span><div class="qty"><button data-id="'+id+'" data-d="-1" '+(!n?'disabled':'')+'>−</button><span>'+n+'</span><button data-id="'+id+'" data-d="1" '+(price===null?'disabled':'')+'>+</button></div></div></article>'}).join("")+'</div></section>').join("");catalog.querySelectorAll("button").forEach(b=>b.onclick=()=>{const id=b.dataset.id;cart[id]=Math.max(0,(cart[id]||0)+Number(b.dataset.d));if(!cart[id])delete cart[id];renderCatalog();renderCart()})}
+function renderCart(){const chosen=items.filter(x=>cart[x.id]);document.getElementById("cartlines").innerHTML=chosen.length?chosen.map(x=>'<div class="cartline"><span>'+cart[x.id]+' × '+x.name+'</span><b>'+money(x.price*cart[x.id])+'</b></div>').join(""):'<p class="note">Adicione produtos para montar seu pedido.</p>';document.getElementById("total").textContent=money(chosen.reduce((s,x)=>s+x.price*cart[x.id],0))}
+document.getElementById("send").onclick=()=>{const nome=document.getElementById("nome").value.trim(),telefone=document.getElementById("telefone").value.trim(),local=document.getElementById("local").value,numero=document.getElementById("numero").value.trim(),chosen=items.filter(x=>cart[x.id]);if(!nome||!telefone||!local||!numero){alert("Preencha nome, telefone, local e número.");return}if(!chosen.length){alert("Adicione pelo menos um produto.");return}const total=chosen.reduce((s,x)=>s+x.price*cart[x.id],0);const msg=["*NOVO PEDIDO - PISCINA BAR SERMEP*","", "*Cliente:* "+nome,"*Telefone:* "+telefone,"*Local:* "+local+" "+numero,"","*Itens:*",...chosen.map(x=>cart[x.id]+" x "+x.name+" — "+money(x.price*cart[x.id])),"","*TOTAL: "+money(total)+"*"];window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg.join("\n")),"_blank")};
+renderCats();renderCatalog();renderCart();
+</script>
+</body></html>
