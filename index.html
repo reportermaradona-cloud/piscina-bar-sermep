@@ -126,7 +126,7 @@ document.getElementById("send").addEventListener("click",()=>{
  if(!chosen.length){alert("Adicione pelo menos um produto ao pedido.");return;}
  const total=chosen.reduce((sum,x)=>sum+x.price*cart[x.id],0);
  const msg=["*NOVO PEDIDO - PISCINA BAR SERMEP*","", "*Cliente:* "+nome,"*Telefone:* "+telefone,"*Local:* "+local+" "+numero,"","*Itens:*",...chosen.map(x=>cart[x.id]+" x "+x.name+" — "+money(x.price*cart[x.id])),"","*TOTAL: "+money(total)+"*"];
- window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg.join("\n")),"_blank");
+ window.open("https://web.whatsapp.com/send?phone="+WHATSAPP+"&text="+encodeURIComponent(msg.join("\n")),"_blank");
 });
 document.getElementById("neworder").addEventListener("click",()=>{
  if(!Object.keys(cart).length){alert("O carrinho já está vazio.");return;}
