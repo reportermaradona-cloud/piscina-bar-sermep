@@ -40,8 +40,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <main class="wrap">
 <section class="intro"><b>Antes de pedir, informe seus dados:</b>
 <div class="fields" style="margin-top:12px">
-<div class="field"><label for="nome">SEU NOME *</label><input id="nome" placeholder="Nome completo" autocomplete="name"></div>
-<div class="field"><label for="telefone">SEU TELEFONE *</label><input id="telefone" placeholder="(47) 99999-9999" inputmode="tel"></div>
+<div class="field"><label for="nome">SEU NOME *</label><input id="nome" placeholder="Nome completo" autocomplete="name" required></div>
+<div class="field"><label for="telefone">SEU TELEFONE *</label><input id="telefone" placeholder="(47) 99999-9999" inputmode="tel" autocomplete="tel" required></div>
 <div class="field"><label for="local">LOCAL *</label><select id="local"><option value="">Selecione</option><option>Mesa</option><option>Quiosque</option></select></div>
 <div class="field"><label for="numero">Nº DA MESA / QUIOSQUE *</label><input id="numero" placeholder="Ex.: 05" inputmode="numeric"></div>
 </div></section>
@@ -67,6 +67,24 @@ const catalog = document.getElementById("catalog");
 const cartlines = document.getElementById("cartlines");
 const totalEl = document.getElementById("total");
 let active = "Todos";
+const CUSTOMER_STORAGE_KEY = "sermep_cliente_v1";
+function loadCustomer(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(CUSTOMER_STORAGE_KEY)||"null");
+  if(saved){
+   document.getElementById("nome").value=saved.nome||"";
+   document.getElementById("telefone").value=saved.telefone||"";
+  }
+ }catch(e){}
+}
+function saveCustomer(){
+ const nome=document.getElementById("nome").value.trim();
+ const telefone=document.getElementById("telefone").value.trim();
+ try{localStorage.setItem(CUSTOMER_STORAGE_KEY,JSON.stringify({nome,telefone}));}catch(e){}
+}
+document.getElementById("nome").addEventListener("change",saveCustomer);
+document.getElementById("telefone").addEventListener("change",saveCustomer);
+
 function renderCart(){
  const chosen = groups.flatMap(g=>g.items.map(([name,price])=>({name,price,id:g.name+"|"+name}))).filter(x=>(cart[x.id]||0)>0);
  cartlines.innerHTML = "";
@@ -102,7 +120,7 @@ function renderCats(){
 document.getElementById("send").addEventListener("click",()=>{
  const nome=document.getElementById("nome").value.trim(),telefone=document.getElementById("telefone").value.trim(),local=document.getElementById("local").value,numero=document.getElementById("numero").value.trim();
  const chosen=groups.flatMap(g=>g.items.map(([name,price])=>({name,price,id:g.name+"|"+name}))).filter(x=>(cart[x.id]||0)>0);
- if(!nome||!telefone||!local||!numero){alert("Preencha nome, telefone, local e número.");return;}
+ if(!nome||!telefone||!local||!numero){alert("Preencha nome, telefone, local e número.");return;}\n saveCustomer();
  if(!chosen.length){alert("Adicione pelo menos um produto ao pedido.");return;}
  const total=chosen.reduce((sum,x)=>sum+x.price*cart[x.id],0);
  const msg=["*NOVO PEDIDO - PISCINA BAR SERMEP*","", "*Cliente:* "+nome,"*Telefone:* "+telefone,"*Local:* "+local+" "+numero,"","*Itens:*",...chosen.map(x=>cart[x.id]+" x "+x.name+" — "+money(x.price*cart[x.id])),"","*TOTAL: "+money(total)+"*"];
@@ -113,6 +131,6 @@ document.getElementById("neworder").addEventListener("click",()=>{
  if(!confirm("Limpar o carrinho para iniciar um novo pedido?"))return;
  Object.keys(cart).forEach(k=>delete cart[k]);renderCatalog();renderCart();window.scrollTo({top:0,behavior:"smooth"});
 });
-renderCats();renderCatalog();renderCart();
+loadCustomer();renderCats();renderCatalog();renderCart();
 </script>
 </body></html>
