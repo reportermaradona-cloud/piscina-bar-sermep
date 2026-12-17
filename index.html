@@ -45,7 +45,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <div class="field"><label for="telefone">SEU TELEFONE *</label><input id="telefone" placeholder="(47) 99999-9999" inputmode="tel"></div>
 <div class="field"><label for="local">LOCAL *</label><select id="local"><option value="">Selecione</option><option>Mesa</option><option>Quiosque</option></select></div>
 <div class="field"><label for="numero">Nº DA MESA / QUIOSQUE *</label><input id="numero" placeholder="Ex.: 05" inputmode="numeric"></div>
-</div>
 </div></section>
 <nav class="categories" id="cats"></nav>
 <div id="catalog"></div>
@@ -71,10 +70,6 @@ function renderCart(){const chosen=items.filter(x=>cart[x.id]);document.getEleme
 function tlv(id,value){const v=String(value);return id+String(v.length).padStart(2,"0")+v}
 function crc16(payload){let crc=0xFFFF;for(let i=0;i<payload.length;i++){crc^=payload.charCodeAt(i)<<8;for(let j=0;j<8;j++)crc=(crc&0x8000)?((crc<<1)^0x1021):(crc<<1);crc&=0xFFFF}return crc.toString(16).toUpperCase().padStart(4,"0")}
 function makePix(key,amount){const account=tlv("00","BR.GOV.BCB.PIX")+tlv("01",key);const merchant=tlv("26",account);const payload=tlv("00","01")+tlv("01","12")+merchant+tlv("52","0000")+tlv("53","986")+tlv("54",amount.toFixed(2))+tlv("58","BR")+tlv("59","VERA CALVINHO")+tlv("60","ITAPEMA")+tlv("62",tlv("05","***"))+"6304";return payload+crc16(payload)}
-const payment=document.getElementById("pagamento"),pixkey=document.getElementById("pixkey"),pixbox=document.getElementById("pixbox"),pixkeyfield=document.getElementById("pixkeyfield");
-payment.onchange=()=>{const isPix=payment.value==="Pix";pixkeyfield.style.display=isPix?"block":"none";pixbox.classList.remove("show")};
-function showPix(total){const keys={phone:"+5547992460806",cpf:"59039604991",email:"vera@clickitapema.com"};const payload=makePix(keys[pixkey.value],total);document.getElementById("pixamount").textContent="Valor: "+money(total);document.getElementById("pixpayload").value=payload;const qr=document.getElementById("pixqr");qr.innerHTML="";if(window.QRCode){new QRCode(qr,{text:payload,width:220,height:220,correctLevel:QRCode.CorrectLevel.M})}else{qr.textContent="Não foi possível carregar o QR Code. Use o código Pix Copia e Cola."}pixbox.classList.add("show")}
-document.getElementById("copypix").onclick=async()=>{const el=document.getElementById("pixpayload");try{await navigator.clipboard.writeText(el.value);alert("Código Pix copiado!")}catch(e){el.select();document.execCommand("copy");alert("Código Pix copiado!")}};
 document.getElementById("send").onclick=()=>{const nome=document.getElementById("nome").value.trim(),telefone=document.getElementById("telefone").value.trim(),local=document.getElementById("local").value,numero=document.getElementById("numero").value.trim(),chosen=items.filter(x=>cart[x.id]);if(!nome||!telefone||!local||!numero){alert("Preencha nome, telefone, local e número.");return}if(!chosen.length){alert("Adicione pelo menos um produto.");return}const total=chosen.reduce((sum,x)=>sum+x.price*cart[x.id],0);const msg=["*NOVO PEDIDO - PISCINA BAR SERMEP*","", "*Cliente:* "+nome,"*Telefone:* "+telefone,"*Local:* "+local+" "+numero,"","*Itens:*",...chosen.map(x=>cart[x.id]+" x "+x.name+" — "+money(x.price*cart[x.id])),"","*TOTAL: "+money(total)+"*"];window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg.join("\n")),"_blank")};
 document.getElementById("neworder").onclick=()=>{if(!Object.keys(cart).length){alert("O carrinho já está vazio.");return}if(!confirm("Limpar o carrinho para iniciar um novo pedido?"))return;Object.keys(cart).forEach(k=>delete cart[k]);renderCatalog();renderCart();window.scrollTo({top:0,behavior:"smooth"})};
 
