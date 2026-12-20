@@ -120,11 +120,16 @@ function renderCatalog(){
    g.items.forEach(([name,price])=>{
     const id=g.name+"|"+name;const row=document.createElement("div");row.className="addrow";row.style.borderTop="1px solid var(--line)";row.style.paddingTop="9px";row.style.marginTop="8px";
     const title=document.createElement("strong");title.textContent=name;
+    const itemLabel=document.createElement("div");itemLabel.style.cssText="display:flex;align-items:center;gap:10px;min-width:0";
+    if(name==="Guaraná"){
+     const thumbnail=document.createElement("img");thumbnail.src="./guarana-antarctica.webp";thumbnail.alt="Guaraná Antarctica em lata";thumbnail.loading="lazy";thumbnail.style.cssText="width:64px;height:64px;flex:0 0 64px;object-fit:contain;background:#fff;border-radius:8px";itemLabel.appendChild(thumbnail);
+    }
+    itemLabel.appendChild(title);
     const qty=document.createElement("div");qty.className="qty";
     const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Remover "+name);minus.disabled=!(cart[id]>0);minus.onclick=()=>changeQty(id,-1);
     const count=document.createElement("span");count.textContent=cart[id]||0;
     const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.setAttribute("aria-label","Adicionar "+name);plus.onclick=()=>changeQty(id,1);
-    qty.append(minus,count,plus);row.append(title,qty);card.appendChild(row);
+    qty.append(minus,count,plus);row.append(itemLabel,qty);card.appendChild(row);
    });
    section.appendChild(card);catalog.appendChild(section);return;
   }
