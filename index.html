@@ -60,7 +60,8 @@ const groups = [
  {name:"Whiskies",items:[["Chivas 12 anos (dose)",20],["Ballantine's (dose)",20],["Jack Daniel's (dose)",20],["Johnnie Walker (dose)",15],["Outros whiskies (consultar)",null]]},
  {name:"Destilados e drinks",items:[["Vodka (dose)",20],["Fernet",20],["Espumante",70],["Espumante brasileiro",85],["Caipirinha de limão",15],["Caipirinha de morango",20],["Cachaça",15],["Freixenet Cordon Negro",120],["Campari",15],["Gin",20],["Stagneguer",20]]},
  {name:"Comidas e porções",items:[["Batata frita",35],["Polenta frita",30],["Hambúrguer com queijo",30],["Camarão frito",75],["Tilápia frita",59],["Espetinho",15],["Empanada Argentina",20],["Pastelinhos de carne (10 unidades)",20],["Pastelinhos de queijo (10 unidades)",20],["Bombom de costela (8 unidades, acompanha batata frita)",65],["Alcatra",85]]},
- {name:"Porções especiais",items:[["Picanha com molho à escolha",85],["Asado de tira com molho à escolha",68],["Maminha com molho à escolha",68]]}
+ {name:"Porções especiais",items:[["Picanha com molho à escolha",85],["Asado de tira com molho à escolha",68],["Maminha com molho à escolha",68]]},
+ {name:"SORVETES MAROMA",items:[["Frutoos Açaí Natural 220 ml",25],["Maroto – Chocolate",20],["Maroto – Crocante",20],["Especial – Dubai",15],["Especial – Nutelícia",15],["Especial – Tentação",15],["Especial – Pistache",15],["Sundae – Morango e Leite",15],["Sundae – Chocolate",15],["Brigadeiro",12],["Tablete",12],["PRO – Chocolate Crocante Zero (10 g de proteína)",10],["Picolé de Coco",10],["Picolé de Coco Queimado",10],["Picolé de Chocolate",10],["Picolé de Maçã Verde",10],["Picolé Pinta Língua",10],["Coração – Morango",10]]}
 ];
 
 // Fotos ilustrativas, carregadas somente quando aparecem na tela.
@@ -111,6 +112,21 @@ function renderCatalog(){
  catalog.innerHTML="";
  groups.filter(g=>active==="Todos"||g.name===active).forEach(g=>{
   const section=document.createElement("section");const heading=document.createElement("h2");heading.className="section-title";heading.textContent=g.name;section.appendChild(heading);
+  if(g.name==="SORVETES MAROMA"){
+   const card=document.createElement("article");card.className="product";
+   g.items.forEach(([name,price],index)=>{
+    const id=g.name+"|"+name;const row=document.createElement("div");row.className="addrow";row.style.cssText="gap:10px;align-items:center;padding:9px 0;margin:0"+(index?";border-top:1px solid var(--line)":"");
+    const info=document.createElement("div");info.className="product-info";info.style.flex="1";
+    const title=document.createElement("strong");title.textContent=name;
+    const priceEl=document.createElement("div");priceEl.className="price";priceEl.textContent=money(price);info.append(title,priceEl);
+    const qty=document.createElement("div");qty.className="qty";qty.style.flexShrink="0";
+    const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Remover "+name);minus.disabled=!(cart[id]>0);minus.onclick=()=>changeQty(id,-1);
+    const count=document.createElement("span");count.textContent=cart[id]||0;
+    const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.setAttribute("aria-label","Adicionar "+name);plus.onclick=()=>changeQty(id,1);
+    qty.append(minus,count,plus);row.append(info,qty);card.appendChild(row);
+   });
+   section.appendChild(card);catalog.appendChild(section);return;
+  }
   if(g.name==="Refrigerantes em lata"){
    const card=document.createElement("article");card.className="product";
    const head=document.createElement("div");head.className="product-head";
