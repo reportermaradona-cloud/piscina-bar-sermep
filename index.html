@@ -65,6 +65,65 @@ const groups = [
 ];
 
 // Fotos ilustrativas, carregadas somente quando aparecem na tela.
+const iceCreamPhotos={
+  "Frutoos Açaí Natural 220 ml": {
+    "url": "https://p2.trrsf.com/image/fget/cf/1200/1200/middle/images.terra.com/2023/01/20/1485436536-acai-1.jpg",
+    "illustrative": true
+  },
+  "Maroto – Chocolate": {
+    "url": "https://static.kuma.tridge.com/2026-04-17/images/product_thumbnails/chocolate-dipped-ice-cream-cone.jpg",
+    "illustrative": true
+  },
+  "Maroto – Crocante": {
+    "url": "https://www.maroma.com.br/assets/img/produto-cone-maroto-crocante.webp?v=f722546781"
+  },
+  "Especial – Dubai": {
+    "url": "https://www.maroma.com.br/assets/img/produto-lancamento-dubai.webp?v=8a05a308e7"
+  },
+  "Especial – Nutelícia": {
+    "url": "https://casamirante.com.br/uploads/produtos/produto_692229cd2661b_1763846605.webp"
+  },
+  "Especial – Tentação": {
+    "url": "https://casamirante.com.br/uploads/produtos/produto_6922294c0782f_1763846476.webp"
+  },
+  "Especial – Pistache": {
+    "url": "https://www.maroma.com.br/assets/img/produto-cobertura-pistache.webp?v=cda9662bcc"
+  },
+  "Sundae – Morango e Leite": {
+    "url": "https://www.maroma.com.br/assets/img/produto-sundae-morango.webp?v=50ef7610f3"
+  },
+  "Sundae – Chocolate": {
+    "url": "https://www.maroma.com.br/assets/img/produto-sundae-chocolate.webp?v=3f7ab500cc"
+  },
+  "Brigadeiro": {
+    "url": "https://www.maroma.com.br/assets/img/produto-cobertura-brigadeiro.webp?v=2c26259df0"
+  },
+  "Tablete": {
+    "url": "https://www.maroma.com.br/assets/img/produto-cobertura-tablete.webp?v=75e89ea236"
+  },
+  "PRO – Chocolate Crocante Zero (10 g de proteína)": {
+    "url": "https://www.maroma.com.br/assets/img/produto-picole-pro-p.webp?v=26520c55fb"
+  },
+  "Picolé de Coco": {
+    "url": "https://www.maroma.com.br/assets/img/produto-ao-leite-coco.webp?v=b4fb04f69c"
+  },
+  "Picolé de Coco Queimado": {
+    "url": "https://www.maroma.com.br/assets/img/produto-ao-leite-coco-queimado.webp?v=c8a11644dc"
+  },
+  "Picolé de Chocolate": {
+    "url": "https://www.maroma.com.br/assets/img/produto-ao-leite-chocolate.webp?v=a6c1c29e7a"
+  },
+  "Picolé de Maçã Verde": {
+    "url": "https://crufi.com.uy/files/tmp/compressed/thumbs/7mlzdmpbqs3rs2mxwq3o.png",
+    "illustrative": true
+  },
+  "Picolé Pinta Língua": {
+    "url": "https://www.maroma.com.br/assets/img/produto-kids-pinta-lingua.webp?v=d42ea78a8a"
+  },
+  "Coração – Morango": {
+    "url": "https://www.maroma.com.br/assets/img/produto-cobertura-coracao.webp?v=bcaf6171d3"
+  }
+};
 const productPhotos={
 "Heineken":"./heineken.webp","Original":"./original.jpg","Long Neck":"./long-neck.webp",
 "Água":"photo-1437482078695-73f5ca6c96e2","Refrigerante 2L":"./refri-2-litros.jpg","Refri Lata":"photo-1622483767028-3f66f32aef97","Guaraná":"photo-1622483767028-3f66f32aef97","Coca-Cola Normal":"photo-1622483767028-3f66f32aef97","Coca-Cola Zero":"photo-1622483767028-3f66f32aef97","Gatorade":"./gatorade.webp",
@@ -123,7 +182,13 @@ function renderCatalog(){
     const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.setAttribute("aria-label","Remover "+name);minus.disabled=!(cart[id]>0);minus.onclick=()=>changeQty(id,-1);
     const count=document.createElement("span");count.textContent=cart[id]||0;
     const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.setAttribute("aria-label","Adicionar "+name);plus.onclick=()=>changeQty(id,1);
-    qty.append(minus,count,plus);row.append(info,qty);card.appendChild(row);
+    qty.append(minus,count,plus);
+    const photo=iceCreamPhotos[name];
+    const thumb=document.createElement("img");thumb.className="ice-thumb";thumb.src=photo.url;thumb.loading="lazy";thumb.decoding="async";thumb.alt=(photo.illustrative?"Foto ilustrativa de ":"Foto de ")+name;
+    thumb.style.cssText="width:64px;height:64px;flex:0 0 64px;border-radius:9px;object-fit:contain;background:#fff";
+    thumb.onerror=()=>{if((name==="Especial – Nutelícia"||name==="Especial – Tentação")&&!thumb.dataset.retried){thumb.dataset.retried="1";thumb.src="https://www.estudiopanka.com/site/uploads/2022/12/fotografo-de-picoles-chocolate-escorrendo-3sabores.jpg";thumb.alt="Foto ilustrativa de "+name;const label=document.createElement("span");label.className="note";label.textContent="Foto ilustrativa";info.appendChild(label);return;}const fallback=document.createElement("span");fallback.style.cssText="display:grid;place-items:center;width:64px;height:64px;flex:0 0 64px;background:#eaf0e6;border-radius:9px;font-size:27px";fallback.textContent=name.includes("Picolé")?"🍦":"🍨";thumb.replaceWith(fallback);};
+    if(photo.illustrative){const caption=document.createElement("span");caption.className="note";caption.textContent="Foto ilustrativa";info.appendChild(caption);}
+    row.append(thumb,info,qty);card.appendChild(row);
    });
    section.appendChild(card);catalog.appendChild(section);return;
   }
