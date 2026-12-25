@@ -113,6 +113,8 @@ function renderCatalog(){
  groups.filter(g=>active==="Todos"||g.name===active).forEach(g=>{
   const section=document.createElement("section");const heading=document.createElement("h2");heading.className="section-title";heading.textContent=g.name;section.appendChild(heading);
   if(g.name==="SORVETES CREMOSO"){
+   heading.style.cssText="display:flex;align-items:center;gap:12px;flex-wrap:wrap";
+   const logo=document.createElement("img");logo.src="cremoso-logo.webp";logo.alt="Logo Cremoso";logo.width=130;logo.height=86;logo.style.cssText="width:130px;height:auto;max-width:38%;object-fit:contain;flex-shrink:0";logo.onerror=()=>logo.remove();heading.prepend(logo);
    const card=document.createElement("article");card.className="product";
    let lastGroup="";
    g.items.forEach(([name,price,category])=>{
