@@ -77,6 +77,7 @@ const productPhotos={
 const photoIcon=name=>/suco/i.test(name)?"🧃":/heineken|original|long neck/i.test(name)?"🍺":/coca|refri|guaraná|gatorade/i.test(name)?"🥤":/água/i.test(name)?"💧":/whisk|chivas|ballantine|jack|johnnie/i.test(name)?"🥃":/caipirinha|gin|vodka|campari|fernet/i.test(name)?"🍹":/espumante|freixenet/i.test(name)?"🥂":/batata|polenta/i.test(name)?"🍟":/hambúrguer/i.test(name)?"🍔":/camarão/i.test(name)?"🍤":/tilápia/i.test(name)?"🐟":/empanada/i.test(name)?"🥟":"🥩";
 const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const cart = {};
+const soldOut = new Set(["Comidas e porções|Bombom de costela (8 unidades)"]);
 const cats = document.getElementById("cats");
 const catalog = document.getElementById("catalog");
 const cartlines = document.getElementById("cartlines");
@@ -107,7 +108,7 @@ function renderCart(){
  chosen.forEach(x=>{const line=document.createElement("div");line.className="cartline";const left=document.createElement("span");left.textContent=cart[x.id]+" × "+x.name;const right=document.createElement("b");right.textContent=money(x.price*cart[x.id]);line.append(left,right);cartlines.appendChild(line);});
  totalEl.textContent=money(chosen.reduce((sum,x)=>sum+x.price*cart[x.id],0));
 }
-function changeQty(id,delta){cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderCatalog();renderCart();}
+function changeQty(id,delta){if(soldOut.has(id))return;cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderCatalog();renderCart();}
 function renderCatalog(){
  catalog.innerHTML="";
  groups.filter(g=>active==="Todos"||g.name===active).forEach(g=>{
@@ -170,6 +171,10 @@ function renderCatalog(){
    const info=document.createElement("div");info.className="product-info";info.append(title,priceEl);head.append(img,info);
    const row=document.createElement("div");row.className="addrow";
    const note=document.createElement("span");note.className="note";note.textContent=price===null?"Consulte o bar":"";
+   if(soldOut.has(id)){
+    note.textContent="ESGOTADO";note.style.cssText="font-weight:800;color:#a51b20;background:#fce6e6;border-radius:8px;padding:8px 12px;font-size:14px";
+    row.append(note);card.append(head,row);grid.appendChild(card);return;
+   }
    const qty=document.createElement("div");qty.className="qty";
    const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.disabled=!(cart[id]>0);minus.onclick=()=>changeQty(id,-1);
    const count=document.createElement("span");count.textContent=cart[id]||0;
