@@ -93,7 +93,7 @@ const productPhotos={
 const photoIcon=name=>/suco/i.test(name)?"🧃":/heineken|original|long neck/i.test(name)?"🍺":/coca|refri|guaraná|gatorade/i.test(name)?"🥤":/água/i.test(name)?"💧":/whisk|chivas|ballantine|jack|johnnie/i.test(name)?"🥃":/caipirinha|gin|vodka|campari|fernet/i.test(name)?"🍹":/espumante|freixenet/i.test(name)?"🥂":/batata|polenta/i.test(name)?"🍟":/hambúrguer/i.test(name)?"🍔":/camarão/i.test(name)?"🍤":/tilápia/i.test(name)?"🐟":/empanada/i.test(name)?"🥟":"🥩";
 const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const cart = {};
-const soldOut = new Set(["Comidas e porções|Bombom de costela (8 unidades)"]);
+const soldOut = new Set(["Comidas e porções|Bombom de costela (8 unidades)","Comidas e porções|Alcatra"]);
 const cats = document.getElementById("cats");
 const catalog = document.getElementById("catalog");
 const cartlines = document.getElementById("cartlines");
