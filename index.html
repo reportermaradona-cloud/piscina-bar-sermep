@@ -65,13 +65,17 @@ const SHRIMP_PROMO_ID="Comidas e porções|"+SHRIMP_PROMO_NAME;
 const SHRIMP_PROMO_IN_STOCK=true;
 const SHRIMP_PROMO_END=Date.parse("2026-12-26T00:00:00-03:00");
 const shrimpPromoActive=()=>SHRIMP_PROMO_IN_STOCK&&Date.now()<SHRIMP_PROMO_END;
+const TILAPIA_PROMO_NAME="Promoção – Tilápia frita + batata frita (R$ 70 no Pix)";
+const TILAPIA_PROMO_ID="Comidas e porções|"+TILAPIA_PROMO_NAME;
+const TILAPIA_PROMO_LIMIT=6;
+const TILAPIA_PROMO_IN_STOCK=true;
 const groups = [
  {name:"Cervejas",items:[["Heineken",17],["Original",15]]},
  {name:"Sem álcool",items:[...(JUICE_PROMO_IN_STOCK?[[JUICE_PROMO_NAME,15]]:[]),["Água",3],["Refrigerante 2L",15],["Gatorade",10],["Suco de morango",10],["Suco de abacaxi",10],["Suco de maracujá",10],["Suco de laranja",10]]},
  {name:"Refrigerantes em lata",items:[["Coca-Cola",7],["Coca-Cola Zero",7],["Guaraná",7],["Fanta",7],["Água tônica",7]]},
  {name:"Whiskies",items:[["Chivas 12 anos (dose)",20],["Ballantine's (dose)",20],["Jack Daniel's (dose)",20],["Johnnie Walker (dose)",15],["Outros whiskies (consultar)",null]]},
  {name:"Destilados e drinks",items:[["Vodka (dose)",20],["Fernet",20],["Espumante",70],["Espumante brasileiro",85],["Caipirinha de limão",15],["Caipirinha de morango",20],["Cachaça",15],["Freixenet Cordon Negro",120],["Campari",15],["Gin",20],["Stagneguer",20]]},
- {name:"Comidas e porções",items:[...(shrimpPromoActive()?[[SHRIMP_PROMO_NAME,85]]:[]),["Batata frita",35],["Polenta frita",30],["Hambúrguer com queijo",30],["Camarão frito",75],["Tilápia frita",59],["Espetinho",15],["Empanada Argentina",20],["Pastelinhos de carne (10 unidades)",20],["Pastelinhos de queijo (10 unidades)",20],["Bombom de costela (8 unidades)",65],["Alcatra",85]]},
+ {name:"Comidas e porções",items:[...(shrimpPromoActive()?[[SHRIMP_PROMO_NAME,85]]:[]),...(TILAPIA_PROMO_IN_STOCK?[[TILAPIA_PROMO_NAME,70]]:[]),["Batata frita",35],["Polenta frita",30],["Hambúrguer com queijo",30],["Camarão frito",75],["Tilápia frita",59],["Espetinho",15],["Empanada Argentina",20],["Pastelinhos de carne (10 unidades)",20],["Pastelinhos de queijo (10 unidades)",20],["Bombom de costela (8 unidades)",65],["Alcatra",85]]},
  {name:"Porções especiais",items:[["Picanha com molho à escolha",85],["Asado de tira com molho à escolha",68],["Maminha com molho à escolha",68]]},
  {name:"SORVETES CREMOSO",items:[...(promoActive()?[[PROMO_NAME,15,"PROMOÇÃO • ENQUANTO DURAREM OS ESTOQUES"]]:[]),["Picolé de frutas – Abacaxi",10,"De frutas"],["Picolé de frutas – Limão",10,"De frutas"],["Picolé de frutas – Uva",10,"De frutas"],["Picolé Pinta Língua",10,"Pinta Língua"],["Picolé de creme – Chocolate",10,"Creme"],["Picolé de creme – Coco",10,"Creme"],["Picolé de creme – Flocos",10,"Creme"],["Picolé de creme – Leite condensado",10,"Creme"],["Picolé de creme – Milho verde",10,"Creme"],["Picolé de creme – Morango",10,"Creme"],["Casquinho com chocolate Abelha",12,"Casquinhos"],["Cone Trufado",12,"Casquinhos"],["Especial Extra – Napolitano",15,"Especial Extra"],["Copo Sundae – Chocolate",15,"Copo Sundae"],["Copo Sundae – Encantado Tutti Frutti",15,"Copo Sundae"],["Especial Extra – Brigadeiro",18,"Especial Extra"],["Especial Extra – Castanha",18,"Especial Extra"],["Especial Extra – Cookie",18,"Especial Extra"],["Especial Extra – Esquimó",18,"Especial Extra"],["Picolé Especial Chocolate",20,"Especiais"],["Gelato Latino Trufado",20,"Especiais"],["Picolé Mexicano Maracuyá",20,"Especiais"],["Picolé Mexicano Morango",20,"Especiais"],["Pote Açaí com Granola",25,"Açaí"]]}
 ];
@@ -120,7 +124,7 @@ function renderCart(){
  chosen.forEach(x=>{const line=document.createElement("div");line.className="cartline";const left=document.createElement("span");left.textContent=cart[x.id]+" × "+x.name;const right=document.createElement("b");right.textContent=money(x.price*cart[x.id]);line.append(left,right);cartlines.appendChild(line);});
  totalEl.textContent=money(chosen.reduce((sum,x)=>sum+x.price*cart[x.id],0));
 }
-function changeQty(id,delta){if(soldOut.has(id)||(id===PROMO_ID&&!promoActive())||(id===SHRIMP_PROMO_ID&&(!shrimpPromoActive()||(delta>0&&(cart[id]||0)>=1))))return;cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderCatalog();renderCart();}
+function changeQty(id,delta){if(soldOut.has(id)||(id===TILAPIA_PROMO_ID&&(!TILAPIA_PROMO_IN_STOCK||(delta>0&&(cart[id]||0)>=TILAPIA_PROMO_LIMIT)))||(id===PROMO_ID&&!promoActive())||(id===SHRIMP_PROMO_ID&&(!shrimpPromoActive()||(delta>0&&(cart[id]||0)>=1))))return;cart[id]=Math.max(0,(cart[id]||0)+delta);if(!cart[id])delete cart[id];renderCatalog();renderCart();}
 function renderCatalog(){
  catalog.innerHTML="";
  groups.filter(g=>active==="Todos"||g.name===active).forEach(g=>{
@@ -179,12 +183,13 @@ function renderCatalog(){
    const priceEl=document.createElement("div");priceEl.className="price";priceEl.textContent=price===null?"Preço sob consulta":money(price);
    const head=document.createElement("div");head.className="product-head";
    const img=document.createElement("img");img.className="product-photo";img.alt="Foto ilustrativa de "+name;img.loading="lazy";img.decoding="async";
-   const photo=productPhotos[name===JUICE_PROMO_NAME?"Suco de maracujá":name===SHRIMP_PROMO_NAME?"Camarão frito":name];
+   const photo=productPhotos[name===JUICE_PROMO_NAME?"Suco de maracujá":name===SHRIMP_PROMO_NAME?"Camarão frito":name===TILAPIA_PROMO_NAME?"Tilápia frita":name];
    if(photo && photo.startsWith("./")){img.src=photo;}else if(photo && photo.startsWith("https://")){img.src=photo;img.style.objectFit="contain";img.style.background="#fff";}else{img.src="https://images.unsplash.com/"+photo+"?auto=format&fit=crop&w=240&h=240&q=65";}
    img.onerror=()=>{const fallback=document.createElement("span");fallback.className="product-photo product-photo-fallback";fallback.textContent=photoIcon(name);img.replaceWith(fallback);};
    const info=document.createElement("div");info.className="product-info";info.append(title,priceEl);head.append(img,info);
    if(name===JUICE_PROMO_NAME){card.style.cssText="background:#fff1ea;border:2px solid #c82d26";title.textContent="🔥 3 SUCOS DE MARACUJÁ";const offer=document.createElement("div");offer.style.cssText="font-weight:800;color:#b42318;font-size:13px;margin:5px 0";offer.textContent="PROMOÇÃO • ENQUANTO DURAREM OS ESTOQUES";info.insertBefore(offer,title);const savings=document.createElement("div");savings.style.cssText="font-weight:700;color:#b42318;font-size:13px;margin:3px 0";savings.textContent="50% OFF • De R$ 30,00 por";info.insertBefore(savings,priceEl);priceEl.style.cssText="font-size:23px;color:#b42318;font-weight:900";}
    if(name===SHRIMP_PROMO_NAME){card.style.cssText="background:#fff1ea;border:2px solid #c82d26";title.textContent="🔥 CAMARÃO FRITO + BATATA FRITA";const offer=document.createElement("div");offer.style.cssText="font-weight:800;color:#b42318;font-size:13px;margin:5px 0";offer.textContent="PROMOÇÃO • SÓ HOJE • PRIMEIROS 6 CLIENTES";info.insertBefore(offer,title);const savings=document.createElement("div");savings.style.cssText="font-weight:700;color:#b42318;font-size:13px;margin:3px 0";savings.textContent="De R$ 110,00 por apenas";info.insertBefore(savings,priceEl);priceEl.style.cssText="font-size:23px;color:#b42318;font-weight:900";const terms=document.createElement("small");terms.textContent="1 combo por cliente, sujeito à confirmação do bar.";info.appendChild(terms);}
+   if(name===TILAPIA_PROMO_NAME){card.style.cssText="background:#fff1ea;border:2px solid #c82d26";title.textContent="🔥 TILÁPIA FRITA + BATATA FRITA";const offer=document.createElement("div");offer.style.cssText="font-weight:800;color:#b42318;font-size:13px;margin:5px 0";offer.textContent="PROMOÇÃO • APENAS 6 PORÇÕES";info.insertBefore(offer,title);const savings=document.createElement("div");savings.style.cssText="font-weight:700;color:#b42318;font-size:13px;margin:3px 0";savings.textContent="De R$ 94,00 por apenas";info.insertBefore(savings,priceEl);priceEl.textContent=money(price)+" NO PIX";priceEl.style.cssText="font-size:23px;color:#b42318;font-weight:900";const terms=document.createElement("small");terms.textContent="Pagamento via Pix. Oferta sujeita à confirmação de disponibilidade pelo bar.";info.appendChild(terms);}
    const row=document.createElement("div");row.className="addrow";
    const note=document.createElement("span");note.className="note";note.textContent=price===null?"Consulte o bar":"";
    if(soldOut.has(id)){
@@ -194,7 +199,7 @@ function renderCatalog(){
    const qty=document.createElement("div");qty.className="qty";
    const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.disabled=!(cart[id]>0);minus.onclick=()=>changeQty(id,-1);
    const count=document.createElement("span");count.textContent=cart[id]||0;
-   const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.disabled=price===null||(id===SHRIMP_PROMO_ID&&(cart[id]||0)>=1);plus.onclick=()=>changeQty(id,1);
+   const plus=document.createElement("button");plus.type="button";plus.textContent="+";plus.disabled=price===null||(id===SHRIMP_PROMO_ID&&(cart[id]||0)>=1)||(id===TILAPIA_PROMO_ID&&(cart[id]||0)>=TILAPIA_PROMO_LIMIT);plus.onclick=()=>changeQty(id,1);
    qty.append(minus,count,plus);row.append(note,qty);card.append(head,row);grid.appendChild(card);
   });
   section.appendChild(grid);catalog.appendChild(section);
