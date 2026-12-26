@@ -58,9 +58,11 @@ const PROMO_ID="SORVETES CREMOSO|"+PROMO_NAME;
 // Alterar para false quando o estoque promocional se esgotar.
 const PROMO_IN_STOCK=true;
 const promoActive=()=>PROMO_IN_STOCK;
+const JUICE_PROMO_NAME="Promoção – 3 sucos de maracujá";
+const JUICE_PROMO_IN_STOCK=true;
 const groups = [
  {name:"Cervejas",items:[["Heineken",17],["Original",15]]},
- {name:"Sem álcool",items:[["Água",3],["Refrigerante 2L",15],["Gatorade",10],["Suco de morango",10],["Suco de abacaxi",10],["Suco de maracujá",10],["Suco de laranja",10]]},
+ {name:"Sem álcool",items:[...(JUICE_PROMO_IN_STOCK?[[JUICE_PROMO_NAME,15]]:[]),["Água",3],["Refrigerante 2L",15],["Gatorade",10],["Suco de morango",10],["Suco de abacaxi",10],["Suco de maracujá",10],["Suco de laranja",10]]},
  {name:"Refrigerantes em lata",items:[["Coca-Cola",7],["Coca-Cola Zero",7],["Guaraná",7],["Fanta",7],["Água tônica",7]]},
  {name:"Whiskies",items:[["Chivas 12 anos (dose)",20],["Ballantine's (dose)",20],["Jack Daniel's (dose)",20],["Johnnie Walker (dose)",15],["Outros whiskies (consultar)",null]]},
  {name:"Destilados e drinks",items:[["Vodka (dose)",20],["Fernet",20],["Espumante",70],["Espumante brasileiro",85],["Caipirinha de limão",15],["Caipirinha de morango",20],["Cachaça",15],["Freixenet Cordon Negro",120],["Campari",15],["Gin",20],["Stagneguer",20]]},
@@ -172,10 +174,11 @@ function renderCatalog(){
    const priceEl=document.createElement("div");priceEl.className="price";priceEl.textContent=price===null?"Preço sob consulta":money(price);
    const head=document.createElement("div");head.className="product-head";
    const img=document.createElement("img");img.className="product-photo";img.alt="Foto ilustrativa de "+name;img.loading="lazy";img.decoding="async";
-   const photo=productPhotos[name];
+   const photo=productPhotos[name===JUICE_PROMO_NAME?"Suco de maracujá":name];
    if(photo && photo.startsWith("./")){img.src=photo;}else if(photo && photo.startsWith("https://")){img.src=photo;img.style.objectFit="contain";img.style.background="#fff";}else{img.src="https://images.unsplash.com/"+photo+"?auto=format&fit=crop&w=240&h=240&q=65";}
    img.onerror=()=>{const fallback=document.createElement("span");fallback.className="product-photo product-photo-fallback";fallback.textContent=photoIcon(name);img.replaceWith(fallback);};
    const info=document.createElement("div");info.className="product-info";info.append(title,priceEl);head.append(img,info);
+   if(name===JUICE_PROMO_NAME){card.style.cssText="background:#fff1ea;border:2px solid #c82d26";title.textContent="🔥 3 SUCOS DE MARACUJÁ";const offer=document.createElement("div");offer.style.cssText="font-weight:800;color:#b42318;font-size:13px;margin:5px 0";offer.textContent="PROMOÇÃO • ENQUANTO DURAREM OS ESTOQUES";info.insertBefore(offer,title);const savings=document.createElement("div");savings.style.cssText="font-weight:700;color:#b42318;font-size:13px;margin:3px 0";savings.textContent="50% OFF • De R$ 30,00 por";info.insertBefore(savings,priceEl);priceEl.style.cssText="font-size:23px;color:#b42318;font-weight:900";}
    const row=document.createElement("div");row.className="addrow";
    const note=document.createElement("span");note.className="note";note.textContent=price===null?"Consulte o bar":"";
    if(soldOut.has(id)){
