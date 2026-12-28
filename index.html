@@ -131,8 +131,8 @@ function renderCatalog(){
  catalog.innerHTML="";
  const visibleGroups=groups.filter(g=>active==="Todos"||g.name===active);
  const featuredNames=[...(shrimpPromoActive()?[SHRIMP_PROMO_NAME]:[]),...(promoActive()?[PROMO_NAME]:[])];
- const featuredGroups=featuredNames.flatMap(name=>groups.filter(g=>g.items.some(([itemName])=>itemName===name)).map(g=>({name:g.name,featured:true,items:g.items.filter(([itemName])=>itemName===name)})));
- const displayGroups=active==="Todos"&&featuredGroups.length?[...featuredGroups.map((g,i)=>({...g,showHeading:i===0})),...visibleGroups.map(g=>({...g,items:g.items.filter(([name])=>!featuredNames.includes(name))}))]:visibleGroups;
+ const featuredItems=featuredNames.flatMap(name=>groups.flatMap(g=>g.items.filter(([itemName])=>itemName===name)));
+ const displayGroups=featuredItems.length?[{name:"Ofertas em destaque",featured:true,showHeading:true,items:featuredItems},...visibleGroups.map(g=>({...g,items:g.items.filter(([name])=>!featuredNames.includes(name))}))]:visibleGroups;
  displayGroups.forEach(g=>{
   const section=document.createElement("section");const heading=document.createElement("h2");heading.className="section-title";heading.textContent=g.featured?"Ofertas em destaque":g.name;if(!g.featured||g.showHeading)section.appendChild(heading);
   if(g.name==="SORVETES CREMOSO"&&!g.featured){
@@ -183,9 +183,9 @@ function renderCatalog(){
    });
    section.appendChild(card);catalog.appendChild(section);return;
   }
-  const grid=document.createElement("div");grid.className="products";if(g.featured)grid.style.gridTemplateColumns="1fr";
+  const grid=document.createElement("div");grid.className="products";if(g.featured)grid.style.gridTemplateColumns="repeat(auto-fit,minmax(min(100%,260px),1fr))";
   g.items.forEach(([name,price])=>{
-   const id=g.name+"|"+name;if(id===SHRIMP_PROMO_ID&&!shrimpPromoActive())return;const card=document.createElement("article");card.className="product";
+   const id=g.featured?(name===SHRIMP_PROMO_NAME?SHRIMP_PROMO_ID:PROMO_ID):g.name+"|"+name;if(id===SHRIMP_PROMO_ID&&!shrimpPromoActive())return;const card=document.createElement("article");card.className="product";
    const title=document.createElement("strong");title.textContent=name;
    const priceEl=document.createElement("div");priceEl.className="price";priceEl.textContent=price===null?"Preço sob consulta":money(price);
    const head=document.createElement("div");head.className="product-head";
