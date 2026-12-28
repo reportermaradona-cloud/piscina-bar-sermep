@@ -56,13 +56,13 @@ const WHATSAPP = "5547999534746";
 const PROMO_NAME="Promoção – 3 picolés (1 Limão, 1 Abacaxi, 1 Uva)";
 const PROMO_ID="SORVETES CREMOSO|"+PROMO_NAME;
 // Alterar para false quando o estoque promocional se esgotar.
-const PROMO_IN_STOCK=true;
+const PROMO_IN_STOCK=false;
 const promoActive=()=>PROMO_IN_STOCK;
 const JUICE_PROMO_NAME="Promoção – 3 sucos de maracujá";
 const JUICE_PROMO_IN_STOCK=false;
 const SHRIMP_PROMO_NAME="Promoção – Camarão frito + batata frita (R$ 85 no Pix; primeiros 6 clientes)";
 const SHRIMP_PROMO_ID="Comidas e porções|"+SHRIMP_PROMO_NAME;
-const SHRIMP_PROMO_IN_STOCK=true;
+const SHRIMP_PROMO_IN_STOCK=false;
 const SHRIMP_PROMO_END=Date.parse("2026-12-26T00:00:00-03:00");
 const shrimpPromoActive=()=>SHRIMP_PROMO_IN_STOCK&&Date.now()<SHRIMP_PROMO_END;
 const TILAPIA_PROMO_NAME="Promoção – Tilápia frita + batata frita (R$ 70 no Pix)";
@@ -70,7 +70,7 @@ const TILAPIA_PROMO_ID="Comidas e porções|"+TILAPIA_PROMO_NAME;
 const TILAPIA_PROMO_LIMIT=6;
 const TILAPIA_PROMO_IN_STOCK=false;
 const ACAI_PROMO_NAME="Promoção – 2 potes de açaí com granola (no Pix)";
-const ACAI_PROMO_IN_STOCK=true;
+const ACAI_PROMO_IN_STOCK=false;
 const groups = [
  {name:"Cervejas",items:[["Heineken",17],["Original",15]]},
  {name:"Sem álcool",items:[...(JUICE_PROMO_IN_STOCK?[[JUICE_PROMO_NAME,15]]:[]),["Água",3],["Refrigerante 2L",15],["Gatorade",10],["Suco de morango",10],["Suco de abacaxi",10],["Suco de maracujá",10],["Suco de laranja",10]]},
