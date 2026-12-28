@@ -40,7 +40,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 .clean-notice{width:min(92vw,480px);max-width:480px;max-height:90vh;max-height:90dvh;padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #0007;overflow:auto;text-align:center}
 .clean-notice::backdrop{background:rgba(12,32,25,.72);backdrop-filter:blur(3px)}
 body:has(.clean-notice[open]){overflow:hidden}
-.notice-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:140px;padding:24px 34px;background:linear-gradient(180deg,#102f2888,#102f28c9),url('./piscina-sermep-familias.webp') center 53%/cover;color:white}
+.notice-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:clamp(180px,48vw,230px);padding:24px 34px;background:linear-gradient(180deg,#102f2814 10%,#102f28bb 68%,#102f28e6 100%),url('./festa-tropical-popup.webp') center 35%/cover;color:white}
 .notice-close{position:absolute;top:10px;right:10px;border:1px solid #ffffff80;background:#102f28b0;color:white;width:36px;height:36px;border-radius:50%;font:700 24px/1 system-ui;cursor:pointer}
 .notice-kicker{font-size:12px;font-weight:800;letter-spacing:.085em;text-transform:uppercase;color:#e7f5df}
 .notice-hero h2{margin:8px 0 0;font-size:clamp(24px,5.7vw,33px);line-height:1.12;text-shadow:0 2px 10px #0008}
@@ -275,10 +275,10 @@ loadCustomer();renderCats();renderCatalog();renderCart();
 // Mostrar o aviso somente uma vez por sessão do navegador.
 const cleanNotice=document.getElementById("clean-notice");
 let cleanNoticeSeen=false;
-try{cleanNoticeSeen=sessionStorage.getItem("sermep_aviso_limpeza_v1")==="1";}catch(e){}
+try{cleanNoticeSeen=sessionStorage.getItem("sermep_aviso_limpeza_v2")==="1";}catch(e){}
 if(!cleanNoticeSeen&&cleanNotice&&typeof cleanNotice.showModal==="function"){
  cleanNotice.showModal();
- try{sessionStorage.setItem("sermep_aviso_limpeza_v1","1");}catch(e){}
+ try{sessionStorage.setItem("sermep_aviso_limpeza_v2","1");}catch(e){}
 }
 
 
