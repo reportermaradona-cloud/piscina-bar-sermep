@@ -35,7 +35,26 @@ button:disabled{opacity:.4;cursor:not-allowed}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 @media(min-width:700px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.fields{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.fields{grid-template-columns:1fr 1fr}.products{grid-template-columns:1fr 1fr}.product{padding:11px}}
-.product-head{display:flex;align-items:center;gap:10px;min-height:76px}.product-photo{width:76px;height:76px;flex:0 0 76px;object-fit:cover;border-radius:11px;background:#edf1e8}.product-info{min-width:0;display:flex;flex-direction:column;gap:4px}.product-photo-fallback{display:flex;align-items:center;justify-content:center;font-size:30px;background:#eaf0e6}@media(max-width:420px){.product-head{flex-direction:column;align-items:stretch}.product-photo{width:100%;height:100px;flex-basis:auto}}</style>
+.product-head{display:flex;align-items:center;gap:10px;min-height:76px}.product-photo{width:76px;height:76px;flex:0 0 76px;object-fit:cover;border-radius:11px;background:#edf1e8}.product-info{min-width:0;display:flex;flex-direction:column;gap:4px}.product-photo-fallback{display:flex;align-items:center;justify-content:center;font-size:30px;background:#eaf0e6}@media(max-width:420px){.product-head{flex-direction:column;align-items:stretch}.product-photo{width:100%;height:100px;flex-basis:auto}}
+/* Aviso de convivência e limpeza da piscina */
+.clean-notice{width:min(92vw,480px);max-width:480px;max-height:90vh;max-height:90dvh;padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);box-shadow:0 24px 80px #0007;overflow:auto;text-align:center}
+.clean-notice::backdrop{background:rgba(12,32,25,.72);backdrop-filter:blur(3px)}
+body:has(.clean-notice[open]){overflow:hidden}
+.notice-hero{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:140px;padding:24px 34px;background:linear-gradient(180deg,#102f2888,#102f28c9),url('./piscina-sermep-familias.webp') center 53%/cover;color:white}
+.notice-close{position:absolute;top:10px;right:10px;border:1px solid #ffffff80;background:#102f28b0;color:white;width:36px;height:36px;border-radius:50%;font:700 24px/1 system-ui;cursor:pointer}
+.notice-kicker{font-size:12px;font-weight:800;letter-spacing:.085em;text-transform:uppercase;color:#e7f5df}
+.notice-hero h2{margin:8px 0 0;font-size:clamp(24px,5.7vw,33px);line-height:1.12;text-shadow:0 2px 10px #0008}
+.notice-body{padding:22px 22px 19px}
+.notice-body>p{margin:0 0 16px;font-size:15px;line-height:1.5}
+.notice-options{display:grid;gap:9px;text-align:left;margin:0 0 17px}
+.notice-option{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #dbe7db;background:#f3f8f2;border-radius:13px;font-size:14px;line-height:1.4}
+.notice-icon{display:grid;place-items:center;font-size:27px;width:44px;height:44px;flex:0 0 44px;background:#fff;border-radius:50%}
+.notice-option strong{display:block;color:#143d32;font-size:15px}
+.notice-body .notice-thanks{font-weight:800;color:var(--green);margin:0 0 16px}
+.notice-actions{margin:0}
+.notice-continue{width:100%;border:0;border-radius:12px;padding:15px;background:#143d32;color:white;font:800 15px system-ui;cursor:pointer;box-shadow:0 4px 12px #143d3233}
+.notice-continue:focus-visible,.notice-close:focus-visible{outline:3px solid #76b38e;outline-offset:3px}
+</style>
 </head>
 <body>
 <header><span class="tag">SERMEP • LAZER E SABOR</span><h1>🏖️ PISCINA BAR</h1><p>Escolha seus produtos e peça pelo WhatsApp</p></header>
@@ -51,6 +70,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <div id="catalog"></div>
 <section class="cart"><h2 class="section-title" style="margin:0 0 8px">🛒 Seu pedido</h2><div id="cartlines"><p class="note">Adicione produtos para montar seu pedido.</p></div><div class="total"><span>Total</span><span id="total">R$ 0,00</span></div><button class="send" id="send">Continuar e enviar pedido pelo WhatsApp</button><button class="neworder" id="neworder" type="button">＋ Fazer outro pedido / limpar carrinho</button><p class="note">O cardápio continuará aberto. No WhatsApp, confira e toque em Enviar para confirmar o pedido.</p></section>
 </main><footer>Piscina Bar • SERMEP</footer>
+<dialog class="clean-notice" id="clean-notice" aria-labelledby="clean-notice-title" aria-describedby="clean-notice-description">
+ <div class="notice-hero">
+  <form method="dialog" class="notice-actions"><button type="submit" class="notice-close" aria-label="Fechar aviso">×</button></form>
+  <span class="notice-kicker">SERMEP • ATENÇÃO, SÓCIOS E CONVIDADOS!</span>
+  <h2 id="clean-notice-title">🌿 Vamos manter nossa piscina limpa!</h2>
+ </div>
+ <div class="notice-body">
+  <p id="clean-notice-description">Desfrute de momentos especiais com sua família e ajude a preservar nosso espaço de lazer. <strong>Descarte seu lixo corretamente:</strong></p>
+  <div class="notice-options">
+   <div class="notice-option"><span class="notice-icon" aria-hidden="true">🛍️</span><div><strong>Sacolinhas brancas</strong>Use as sacolas disponíveis nos ombrelones.</div></div>
+   <div class="notice-option"><span class="notice-icon" aria-hidden="true">🗑️</span><div><strong>Lixeiras da piscina</strong>Utilize as lixeiras distribuídas nos arredores da piscina.</div></div>
+  </div>
+  <p class="notice-thanks">O lazer é de todos. Cuidar também!<br>Obrigado pela colaboração!</p>
+  <form method="dialog" class="notice-actions"><button type="submit" class="notice-continue">Entendi, continuar para o cardápio</button></form>
+ </div>
+</dialog>
 <script>
 "use strict";
 const WHATSAPP = "5547999534746";
@@ -237,6 +272,15 @@ document.getElementById("neworder").addEventListener("click",()=>{
  Object.keys(cart).forEach(k=>delete cart[k]);renderCatalog();renderCart();window.scrollTo({top:0,behavior:"smooth"});
 });
 loadCustomer();renderCats();renderCatalog();renderCart();
+// Mostrar o aviso somente uma vez por sessão do navegador.
+const cleanNotice=document.getElementById("clean-notice");
+let cleanNoticeSeen=false;
+try{cleanNoticeSeen=sessionStorage.getItem("sermep_aviso_limpeza_v1")==="1";}catch(e){}
+if(!cleanNoticeSeen&&cleanNotice&&typeof cleanNotice.showModal==="function"){
+ cleanNotice.showModal();
+ try{sessionStorage.setItem("sermep_aviso_limpeza_v1","1");}catch(e){}
+}
+
 
 
 </script>
