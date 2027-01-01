@@ -92,14 +92,14 @@ const WHATSAPP = "5547999534746";
 const PROMO_NAME="Promoção – 3 picolés (1 Limão, 1 Abacaxi, 1 Uva)";
 const PROMO_ID="SORVETES CREMOSO|"+PROMO_NAME;
 // Alterar para false quando o estoque promocional se esgotar.
-const PROMO_IN_STOCK=true;
+const PROMO_IN_STOCK=false;
 const promoActive=()=>PROMO_IN_STOCK;
 const JUICE_PROMO_NAME="Promoção – 3 sucos de maracujá";
 const JUICE_PROMO_IN_STOCK=false;
 const SHRIMP_PROMO_NAME="Promoção – Camarão frito (500 g) + batata frita (500 g) (R$ 90 no Pix)";
 const SHRIMP_PROMO_ID="Comidas e porções|"+SHRIMP_PROMO_NAME;
 // Desativar quando o estoque promocional acabar.
-const SHRIMP_PROMO_IN_STOCK=true;
+const SHRIMP_PROMO_IN_STOCK=false;
 const shrimpPromoActive=()=>SHRIMP_PROMO_IN_STOCK;
 const TILAPIA_PROMO_NAME="Promoção – Tilápia frita + batata frita (R$ 70 no Pix)";
 const TILAPIA_PROMO_ID="Comidas e porções|"+TILAPIA_PROMO_NAME;
@@ -252,7 +252,7 @@ function renderCatalog(){
 }
 function renderCats(){
  cats.innerHTML="";
- ["Todos","Promoções",...groups.map(g=>g.name)].forEach(name=>{const button=document.createElement("button");button.type="button";button.className="chip"+(name==="Promoções"?" promo":"")+(active===name?" active":"");button.textContent=name==="Promoções"?"🔥 Promoções":name;button.onclick=()=>{active=name;renderCats();renderCatalog();};cats.appendChild(button);});
+ ["Todos",...(shrimpPromoActive()||promoActive()?["Promoções"]:[]),...groups.map(g=>g.name)].forEach(name=>{const button=document.createElement("button");button.type="button";button.className="chip"+(name==="Promoções"?" promo":"")+(active===name?" active":"");button.textContent=name==="Promoções"?"🔥 Promoções":name;button.onclick=()=>{active=name;renderCats();renderCatalog();};cats.appendChild(button);});
 }
 document.getElementById("send").addEventListener("click",()=>{
  if(cart[SHRIMP_PROMO_ID]&&!shrimpPromoActive()){delete cart[SHRIMP_PROMO_ID];renderCatalog();renderCart();alert("A promoção de camarão com fritas encerrou. Confira seu pedido.");return;}
