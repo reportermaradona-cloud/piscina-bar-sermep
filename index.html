@@ -67,6 +67,7 @@ body:has(.clean-notice[open]){overflow:hidden}
 .event-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
 .event-info h3{font-size:16px;line-height:1.25;margin:0;color:var(--green)}
 .event-info p{font-size:13px;margin:0 0 3px;color:var(--ink)}
+.event-reserve{display:block;text-align:center;background:#e1f3e5;color:#143d32;border:1px solid #b4d9bd;border-radius:9px;padding:9px 8px;font-size:13px;font-weight:800;line-height:1.35;text-decoration:none}.event-reserve:hover{text-decoration:underline}.event-dialog .event-reserve{position:sticky;bottom:0;border-radius:0;padding:14px;font-size:14px}.event-reserve[hidden]{display:none}
 .event-open{margin-top:auto;background:var(--green);color:#fff;border:0;border-radius:9px;padding:10px 12px;font:750 13px system-ui;cursor:pointer}
 .event-dialog{width:min(94vw,640px);max-height:94vh;max-height:94dvh;padding:0;border:0;border-radius:12px;background:#143d32;overflow:auto}
 .event-dialog::backdrop{background:#0b201bd9;backdrop-filter:blur(3px)}
@@ -91,10 +92,12 @@ body:has(.clean-notice[open]){overflow:hidden}
   </article>
   <article class="event-card">
    <button class="event-thumb" type="button" data-event-poster="./sermep-music-henrique-harmonia.webp" aria-label="Ampliar banner de Henrique Harmonia e Clube do Samba"><img src="./sermep-music-henrique-harmonia.webp" alt="Henrique Harmonia e Clube do Samba - SERMEP Music Summer 2027"></button>
+   <a class="event-reserve" href="https://wa.me/5547999534746" target="_blank" rel="noopener">Reservas com Maradona: (47) 9 9953-4746</a>
    <div class="event-info"><h3>Henrique Harmonia &amp; Clube do Samba</h3><p>Em breve • Data a confirmar</p><button type="button" class="event-open" data-event-poster="./sermep-music-henrique-harmonia.webp">Ver banner completo</button></div>
   </article>
   <article class="event-card">
    <button class="event-thumb" type="button" data-event-poster="./sermep-music-adry-dallo.webp?v=76" aria-label="Ampliar banner de Adry Dallo"><img src="./sermep-music-adry-dallo.webp?v=76" alt="Adry Dallo - SERMEP Music Summer 2027"></button>
+   <a class="event-reserve" href="https://wa.me/5547999534746" target="_blank" rel="noopener">Reservas com Maradona: (47) 9 9953-4746</a>
    <div class="event-info"><h3>Adry Dallo</h3><p>Em breve • Data a confirmar</p><button type="button" class="event-open" data-event-poster="./sermep-music-adry-dallo.webp?v=76">Ver banner completo</button></div>
   </article>
  </div>
@@ -102,6 +105,7 @@ body:has(.clean-notice[open]){overflow:hidden}
 <dialog class="event-dialog" id="event-dialog" aria-label="Banner completo do evento">
  <form method="dialog"><button type="submit">✕ Fechar</button></form>
  <img id="event-dialog-image" alt="Banner completo do show">
+ <a class="event-reserve" id="event-dialog-reserve" hidden href="https://wa.me/5547999534746" target="_blank" rel="noopener">Reservas com Maradona: (47) 9 9953-4746</a>
 </dialog>
 
 <section class="intro"><b>Antes de pedir, informe seus dados:</b>
@@ -321,7 +325,7 @@ const eventDialog=document.getElementById("event-dialog");
 const eventImage=document.getElementById("event-dialog-image");
 document.querySelectorAll("[data-event-poster]").forEach(button=>button.addEventListener("click",()=>{
  const src=button.dataset.eventPoster;
- if(typeof eventDialog.showModal==="function"){eventImage.src=src;eventImage.alt=button.closest(".event-card").querySelector("img").alt;eventDialog.showModal();}
+ if(typeof eventDialog.showModal==="function"){eventImage.src=src;eventImage.alt=button.closest(".event-card").querySelector("img").alt;document.getElementById("event-dialog-reserve").hidden=!button.closest(".event-card").querySelector(".event-reserve");eventDialog.showModal();}
  else{window.open(src,"_blank","noopener");}
 }));
 
