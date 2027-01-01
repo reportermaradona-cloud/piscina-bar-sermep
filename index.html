@@ -56,7 +56,7 @@ body:has(.clean-notice[open]){overflow:hidden}
 .notice-continue:focus-visible,.notice-close:focus-visible{outline:3px solid #76b38e;outline-offset:3px}
 
 .event-highlight{display:flex;align-items:center;gap:18px;padding:14px;background:#fff;border:1px solid #e4d8c7;border-radius:16px;margin:0 0 16px;box-shadow:0 4px 18px #193b2610}
-.event-thumb{flex:0 0 148px;width:148px;border:0;background:none;padding:0;cursor:pointer;border-radius:12px;overflow:hidden;line-height:0}
+.event-thumb{flex:0 0 230px;width:230px;border:0;background:none;padding:0;cursor:pointer;border-radius:12px;overflow:hidden;line-height:0}
 .event-thumb img{display:block;width:100%;height:auto}
 .event-info{flex:1;min-width:0}.event-info h2{font-size:clamp(18px,4vw,25px);line-height:1.2;margin:5px 0;color:var(--green)}
 .event-label{font-size:12px;font-weight:800;color:#a32220;letter-spacing:.05em}
@@ -67,14 +67,14 @@ body:has(.clean-notice[open]){overflow:hidden}
 .event-dialog img{display:block;width:100%;height:auto}
 .event-dialog form{position:sticky;top:0;display:flex;justify-content:flex-end;background:#143d32;padding:8px;z-index:1}
 .event-dialog button{background:#fff;color:#143d32;border:0;border-radius:8px;padding:9px 14px;font:750 14px system-ui;cursor:pointer}
-@media(max-width:480px){.event-highlight{gap:12px;padding:10px}.event-thumb{width:106px;flex-basis:106px}.event-info p{font-size:13px}.event-open{padding:9px 12px}}
+@media(max-width:480px){.event-highlight{flex-direction:column;align-items:center;gap:14px;padding:14px;text-align:center}.event-thumb{width:min(100%,280px);flex-basis:auto}.event-info{width:100%}.event-info p{font-size:14px}.event-open{padding:11px 15px}}
 </style>
 </head>
 <body>
 <header><span class="tag">SERMEP • LAZER E SABOR</span><h1>🏖️ PISCINA BAR</h1><p>Escolha seus produtos e peça pelo WhatsApp</p></header>
 <main class="wrap">
 <section class="event-highlight" aria-label="Próximo evento do SERMEP">
- <button class="event-thumb" id="event-thumb" type="button" aria-label="Ampliar banner do SERMEP Music Summer"><img src="sermep-music-summer-junior-ferreira.webp" alt="Banner SERMEP Music Summer 27 com Junior Ferreira, 7 de janeiro de 2027 às 17h"></button>
+ <button class="event-thumb" id="event-thumb" type="button" aria-label="Ampliar banner do SERMEP Music Summer"><img src="./sermep-music-summer-junior-ferreira.webp?v=74" alt="Banner SERMEP Music Summer 27 com Junior Ferreira, 7 de janeiro de 2027 às 17h"></button>
  <div class="event-info">
   <span class="event-label">🎵 PRÓXIMO EVENTO</span>
   <h2>SERMEP Music Summer 27</h2>
@@ -84,7 +84,7 @@ body:has(.clean-notice[open]){overflow:hidden}
 </section>
 <dialog class="event-dialog" id="event-dialog" aria-label="Banner completo do evento">
  <form method="dialog"><button type="submit">✕ Fechar</button></form>
- <img src="sermep-music-summer-junior-ferreira.webp" alt="SERMEP Music Summer 27. Junior Ferreira, pop rock, MPB e internacionais. 7 de janeiro de 2027 às 17h. Informações com Maradona (47) 99953-4746.">
+ <img src="./sermep-music-summer-junior-ferreira.webp?v=74" alt="SERMEP Music Summer 27. Junior Ferreira, pop rock, MPB e internacionais. 7 de janeiro de 2027 às 17h. Informações com Maradona (47) 99953-4746.">
 </dialog>
 
 <section class="intro"><b>Antes de pedir, informe seus dados:</b>
